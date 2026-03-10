@@ -668,9 +668,7 @@ Para garantizar la certificabilidad, el operador $\Lambda$ puede operar en dos m
 
 En cada instante, la acción óptima $u_t^*$ se selecciona maximizando una función de utilidad $J(u,t)$ sujeta a restricciones:
 
-$$
-u_t^* = \operatorname*{arg\,max}_{u \in U(t)} J(u,t),
-$$
+$$u_t^* = \text{arg max}_{u \in U(t)} J(u,t)$$
 
 con
 
@@ -1271,42 +1269,45 @@ This structure is preferable to naive weighted sums because it prevents unsafe o
 
 ---
 
-#### 4.10.5 Scalarized operational form
+## 4.10.5 Scalarized operational form
 
 For implementation purposes, the admissible optimization may be expressed through a scalarized objective:
 
 $$
-J_{\mathrm{op}}(u,t) =
-\alpha \, \mathrm{Safe}(u,t) +
-\beta \, \mathrm{MissionValue}(u,t) +
-\gamma \, \mathrm{Eff}(u,t) +
-\eta \, \mathrm{PredGain}(u,t)
-- \delta \, \mathrm{Risk}(u,t)
-- \epsilon \, \mathrm{Energy}(u,t)
-- \zeta \, \mathrm{Latency}(u,t)
+\begin{aligned}
+J_{\mathrm{op}}(u,t) ={}&
+\alpha,\mathrm{Safe}(u,t)
+
+* \beta,\mathrm{MissionValue}(u,t)
+* \gamma,\mathrm{Eff}(u,t)
+* \eta,\mathrm{PredGain}(u,t) \
+  &- \delta,\mathrm{Risk}(u,t)
+
+- \epsilon,\mathrm{Energy}(u,t)
+- \zeta,\mathrm{Latency}(u,t)
+  \end{aligned}
+  $$
+
+with
+
+$$
+u_t^* = \underset{u \in U_{\mathrm{adm}}(t)}{\mathrm{arg,max}}, J_{\mathrm{op}}(u,t)
 $$
 
-with:
+where $\alpha,\beta,\gamma,\eta,\delta,\epsilon,\zeta \ge 0$ are tuning coefficients.
 
-$$
-u_t^* = \operatorname*{arg\,max}_{u \in U_{\mathrm{adm}}(t)} J_{\mathrm{op}}(u,t)
-$$
+However, this scalarization is only valid after safety and mission admissibility have already been enforced. In other words, the optimization operates only on the admissible decision domain $U_{\mathrm{adm}}(t)$ and must not be interpreted as a substitute for prior constraint enforcement.
 
-where $\alpha, \beta, \gamma, \eta, \delta, \epsilon, \zeta \ge 0$ are tuning coefficients.
-
-However, this scalarization is only valid **after** safety and mission admissibility have already been enforced.
-
----
-
-#### 4.10.6 Pareto interpretation
+## 4.10.6 Pareto interpretation
 
 From an architectural standpoint, candidate decisions can also be interpreted as elements of a Pareto set:
 
 $$
-\mathcal{P}^*(t) = \left\{
-u \in U_{\mathrm{adm}}(t) \;\middle|\;
-\nexists\, v \in U_{\mathrm{adm}}(t) \text{ such that } \mathbf{J}(v,t) \succ \mathbf{J}(u,t)
-\right\}
+\mathcal{P}^*(t)=
+\{\,u \in U_{\mathrm{adm}}(t)\mid
+\nexists\, v \in U_{\mathrm{adm}}(t)
+\text{ such that }
+\mathbf{J}(v,t) \succ \mathbf{J}(u,t)\,\}
 $$
 
 where $\succ$ denotes Pareto dominance.
@@ -1317,6 +1318,8 @@ This interpretation is useful when:
 * operator choice or supervisory arbitration is required,
 * external optimizers provide several candidate solutions,
 * confidence-aware selection must discriminate among near-equivalent options.
+
+In this view, the scalarized criterion $J_{\mathrm{op}}(u,t)$ may be regarded as one practical selection rule over an already admissible and potentially Pareto-efficient candidate set, rather than as the sole architectural definition of decision optimality.
 
 ---
 
