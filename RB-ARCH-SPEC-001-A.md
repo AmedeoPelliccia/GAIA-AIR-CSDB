@@ -2474,7 +2474,7 @@ The RB decision chain no longer consumes perceptual output directly. Revalidated
 ### 6.3 Diagrama de Interfaces
 
 ```mermaid
-graph LR
+flowchart LR
     subgraph RB["Robotics Brain"]
         PHI["Φ"]
         EC["E_c"]
@@ -2488,18 +2488,18 @@ graph LR
     end
 
     SENS["Sensores"] -->|raw data| PHI
-    PHI -->|P(r,t)| EC
-    PHI -->|P(t)| PSI
-    EC -->|Z_c(r,t)| XI
-    XI -->|Y_cand(r,t)| YP
-    YP -->|Y_adm(r,t)| PI
-    PHI -->|P(r,t)| PI
-    EC -->|Z_c(r,t)| PI
-    PI -->|D_adm(r,t)| GAM
-    PI -->|D(t)| PSI
+    PHI -->|P&#40;r,t&#41;| EC
+    PHI -->|P&#40;t&#41;| PSI
+    EC -->|Z_c&#40;r,t&#41;| XI
+    XI -->|Y_cand&#40;r,t&#41;| YP
+    YP -->|Y_adm&#40;r,t&#41;| PI
+    PHI -->|P&#40;r,t&#41;| PI
+    EC -->|Z_c&#40;r,t&#41;| PI
+    PI -->|D_adm&#40;r,t&#41;| GAM
+    PI -->|D&#40;t&#41;| PSI
     GAM -->|A_cand| OMG
-    PSI -->|Q(t)| OMG
-    OMG -->|A(t)| ACTS["Actuadores"]
+    PSI -->|Q&#40;t&#41;| OMG
+    OMG -->|A&#40;t&#41;| ACTS["Actuadores"]
 
     LAM -.->|params| PHI
     LAM -.->|params| EC
@@ -2519,6 +2519,7 @@ graph LR
     classDef rb fill:#2b6cb0,stroke:#1a365d,stroke-width:2px,color:white
     classDef ext fill:#4299e1,stroke:#2c5282,stroke-width:1px,color:white
     classDef hw fill:#e53e3e,stroke:#822727,stroke-width:1px,color:white
+
     class PHI,EC,XI,YP,PI,GAM,PSI,OMG,LAM rb
     class PFCS,AEHCS_E,QPS_E,FADEC_E,HEUR,IP4,CMC_E,FDDS_E ext
     class SENS,ACTS hw
